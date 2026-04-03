@@ -1,0 +1,16 @@
+# Generated data artifact — regenerate with: python3 process_data.py
+data/word_frequencies.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# HuggingFace dataset cache
+~/.cache/huggingface/
+
+# macOS
+.DS_Store

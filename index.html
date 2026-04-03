@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trump Truth Social — Word Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo" aria-hidden="true">🇺🇸</div>
+    <div class="header-text">
+      <h1>Trump Truth Social — Word Cloud</h1>
+      <p>32 000+ posts · HuggingFace dataset by chrissoria · visualised with D3 + d3-cloud</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Controls -->
+    <section class="controls-card" aria-label="Date range filter">
+      <div class="controls-header">
+        <h2>Date Range</h2>
+        <div class="date-display" id="date-display">All time</div>
+      </div>
+
+      <!-- Dual-handle slider -->
+      <div class="slider-wrapper" id="slider-wrapper">
+        <div class="slider-track" id="slider-track">
+          <div class="slider-fill" id="slider-fill"></div>
+          <input type="range" id="range-start" min="0" max="100" value="0"
+                 aria-label="Start date" />
+          <input type="range" id="range-end"   min="0" max="100" value="100"
+                 aria-label="End date" />
+        </div>
+        <div class="slider-labels">
+          <span id="label-start"></span>
+          <span id="label-end"></span>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div class="stats-row" id="stats-row">
+        <div class="stat-pill">Months selected: <strong id="stat-months">—</strong></div>
+        <div class="stat-pill">Unique words: <strong id="stat-words">—</strong></div>
+        <div class="stat-pill">Total mentions: <strong id="stat-total">—</strong></div>
+      </div>
+    </section>
+
+    <!-- Word cloud -->
+    <section class="cloud-card" aria-label="Word cloud">
+      <svg id="cloud-svg" aria-hidden="true"></svg>
+
+      <!-- Loading overlay (hidden once data arrives) -->
+      <div class="state-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading word frequencies…</p>
+      </div>
+
+      <!-- Error overlay (shown only on fetch failure) -->
+      <div class="state-overlay" id="error-overlay" style="display:none;">
+        <p style="color:#e8412a;font-weight:600;">Could not load data.</p>
+        <p>Run <code>python process_data.py</code> first, then serve via<br>
+           <code>python -m http.server 8080</code></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Data: <a href="https://huggingface.co/datasets/chrissoria/trump-truth-social" target="_blank" rel="noopener">chrissoria/trump-truth-social</a> on HuggingFace · CC-BY-NC-4.0</span>
+    <span>Visualisation: <a href="https://d3js.org" target="_blank" rel="noopener">D3.js</a> + <a href="https://github.com/jasondavies/d3-cloud" target="_blank" rel="noopener">d3-cloud</a></span>
+  </footer>
+
+  <!-- Tooltip -->
+  <div id="tooltip" role="tooltip" aria-live="polite">
+    <div class="tooltip-word" id="tt-word"></div>
+    <div class="tooltip-count" id="tt-count"></div>
+  </div>
+
+  <!-- D3 v7 -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <!-- d3-cloud word-cloud layout by Jason Davies -->
+  <script src="https://cdn.jsdelivr.net/npm/d3-cloud@1.2.7/build/d3.layout.cloud.min.js"></script>
+  <!-- App -->
+  <script src="app.js"></script>
+</body>
+</html>

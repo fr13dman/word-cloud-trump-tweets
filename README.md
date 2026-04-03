@@ -2,6 +2,8 @@
 
 An interactive word cloud visualising the language Donald Trump used across his Truth Social posts from February 2022 to present. Words are sized by frequency and the date range can be filtered with a dual-handle slider.
 
+![Word cloud showing all 50 months of Trump Truth Social posts](screenshot.png)
+
 ---
 
 ## Data Source
